@@ -1,0 +1,92 @@
+.root-pane {
+    -fx-background-color: #f8fafc;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-font-size: 13px;
+    -fx-accent: #0f766e;
+    -fx-focus-color: #0f766e;
+    -fx-faint-focus-color: transparent;
+}
+
+.top-bar {
+    -fx-background-color: #0f172a;
+    -fx-padding: 10px 14px;
+}
+.top-bar .label {
+    -fx-text-fill: #cbd5e1;
+}
+.top-bar .heading {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+.top-bar .validation-label {
+    -fx-text-fill: #fca5a5;
+    -fx-font-size: 11px;
+}
+.top-bar .offline-banner {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+    -fx-padding: 4px 8px;
+    -fx-background-radius: 4px;
+}
+
+/* :invalid is switched on by MainController while the input is wrong */
+.text-field:invalid {
+    -fx-border-color: #dc2626;
+    -fx-border-width: 2px;
+    -fx-border-radius: 3px;
+}
+
+.details-panel {
+    -fx-padding: 18px;
+}
+.city-name {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f172a;
+}
+.field-name {
+    -fx-text-fill: #64748b;
+}
+.weather-label {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0f766e;
+}
+.flag {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 4, 0, 0, 1);
+}
+.placeholder {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 15px;
+}
+
+.accent-button {
+    -fx-background-color: #0f766e;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 7px 14px;
+}
+.accent-button:hover {
+    -fx-background-color: #115e59;
+}
+.accent-button:disabled {
+    -fx-opacity: 0.45;
+}
+
+.status-bar {
+    -fx-background-color: #ccfbf1;
+    -fx-border-color: #99f6e4;
+    -fx-border-width: 1px 0 0 0;
+    -fx-padding: 5px 12px;
+}
+
+.status-label {
+    -fx-text-fill: #134e4a;
+    -fx-font-size: 12px;
+}
+/* :error is switched on by MainController when the status text is an error */
+.status-label:error {
+    -fx-text-fill: #b91c1c;
+    -fx-font-weight: bold;
+}

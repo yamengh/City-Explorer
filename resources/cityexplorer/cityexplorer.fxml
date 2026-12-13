@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/27" xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="root-pane">
+
+    <!-- Search field and filters -->
+    <top>
+        <VBox styleClass="top-bar" spacing="8">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="%city.heading" styleClass="heading"/>
+                <Separator orientation="VERTICAL"/>
+                <Label text="%city.label.search"/>
+                <TextField fx:id="searchField" promptText="%city.search.prompt" HBox.hgrow="ALWAYS"/>
+                <ProgressIndicator fx:id="loadingIndicator" prefWidth="24" prefHeight="24"/>
+            </HBox>
+
+            <HBox spacing="14" alignment="TOP_LEFT">
+                <VBox spacing="2">
+                    <Label text="%city.label.country"/>
+                    <TextField fx:id="countryField" promptText="%city.country.prompt" prefWidth="110"/>
+                    <Label fx:id="countryError" styleClass="validation-label"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="%city.label.population"/>
+                    <TextField fx:id="populationField" promptText="%city.population.prompt" prefWidth="150"/>
+                    <Label fx:id="populationError" styleClass="validation-label"/>
+                </VBox>
+                <VBox spacing="2">
+                    <Label text="%city.label.count"/>
+                    <Spinner fx:id="countSpinner" min="1" max="50" initialValue="10" prefWidth="90"/>
+                </VBox>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <VBox spacing="2" alignment="BOTTOM_LEFT">
+                    <Label text=" "/>
+                    <Button fx:id="exportBtn" text="%city.btn.export" onAction="#handleExport" styleClass="accent-button"/>
+                </VBox>
+            </HBox>
+
+            <Label fx:id="offlineBanner" styleClass="offline-banner" maxWidth="Infinity" wrapText="true"/>
+        </VBox>
+    </top>
+
+    <!-- Master (lists) and detail (selected city); the divider can be dragged -->
+    <center>
+        <SplitPane dividerPositions="0.38">
+            <TabPane tabClosingPolicy="UNAVAILABLE" minWidth="240">
+                <Tab text="%city.tab.results">
+                    <ListView fx:id="resultList">
+                        <placeholder>
+                            <Label text="%city.list.empty"/>
+                        </placeholder>
+                    </ListView>
+                </Tab>
+                <Tab text="%city.tab.bookmarks">
+                    <ListView fx:id="bookmarkList">
+                        <placeholder>
+                            <Label text="%city.bookmarks.empty"/>
+                        </placeholder>
+                    </ListView>
+                </Tab>
+            </TabPane>
+
+            <!-- The placeholder and the details lie on top of each other; only one of them is visible -->
+            <StackPane minWidth="300">
+                <Label fx:id="detailsPlaceholder" text="%city.details.placeholder" styleClass="placeholder"/>
+                <ScrollPane fx:id="detailsPane" fitToWidth="true">
+                    <VBox styleClass="details-panel" spacing="14">
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <ImageView fx:id="flagView" fitWidth="80" preserveRatio="true" styleClass="flag"/>
+                            <Label fx:id="nameLabel" styleClass="city-name" wrapText="true"/>
+                        </HBox>
+
+                        <GridPane hgap="14" vgap="8">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="%city.details.country" styleClass="field-name" GridPane.rowIndex="0"/>
+                            <Label fx:id="countryLabel" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                            <Label text="%city.details.region" styleClass="field-name" GridPane.rowIndex="1"/>
+                            <Label fx:id="regionLabel" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                            <Label text="%city.details.population" styleClass="field-name" GridPane.rowIndex="2"/>
+                            <Label fx:id="populationLabel" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                            <Label text="%city.details.coordinates" styleClass="field-name" GridPane.rowIndex="3"/>
+                            <Label fx:id="coordinatesLabel" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                            <Label text="%city.details.elevation" styleClass="field-name" GridPane.rowIndex="4"/>
+                            <Label fx:id="elevationLabel" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                            <Label text="%city.details.timezone" styleClass="field-name" GridPane.rowIndex="5"/>
+                            <Label fx:id="timezoneLabel" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                            <Label text="%city.details.weather" styleClass="field-name" GridPane.rowIndex="6"/>
+                            <Label fx:id="weatherLabel" styleClass="weather-label" wrapText="true"
+                                   GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                        </GridPane>
+
+                        <Button fx:id="bookmarkBtn" onAction="#handleToggleBookmark" styleClass="accent-button"/>
+                    </VBox>
+                </ScrollPane>
+            </StackPane>
+        </SplitPane>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT">
+            <Label fx:id="statusLabel" styleClass="status-label"/>
+        </HBox>
+    </bottom>
+</BorderPane>
